@@ -17,7 +17,7 @@ AI Video Enhancer Studio also works without an agent: open it from the Start men
 
 ## Price and trial
 
-- $129, a one-time purchase. No subscription needed. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php
+- $129 to buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php
 - The free trial has no end date: the first 5 full exports per PC are clean and full resolution, later ones are watermarked and capped at 1280x720; 10-second clips (`--clip`) stay free. `aivideoenhancer status` shows how many full exports are left. Nothing stops working; a licence removes the limits.
 - After buying, the licence key arrives by email. Enter it in AI Video Enhancer Studio's Register page, or run
   `aivideoenhancer register <email> <key>` in a terminal. The key does not need to go through the chat.
