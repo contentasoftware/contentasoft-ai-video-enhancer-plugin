@@ -17,10 +17,9 @@ AI Video Enhancer Studio also works without an agent: open it from the Start men
 
 ## Price and trial
 
-- $129 to buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php
+- $129 to buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
 - The free trial has no end date: the first 5 full exports per PC are clean and full resolution, later ones are watermarked and capped at 1280x720; 10-second clips (`--clip`) stay free. `aivideoenhancer status` shows how many full exports are left. Nothing stops working; a licence removes the limits.
-- After buying, the licence key arrives by email. Enter it in AI Video Enhancer Studio's Register page, or run
-  `aivideoenhancer register <email> <key>` in a terminal. The key does not need to go through the chat.
+- After buying, the licence key arrives by email. Once the app is installed and connected, your agent can call `register_license` with the purchase email and key in chat; you can also enter them on AI Video Enhancer Studio's Register page or run `aivideoenhancer register <email> <key>` in a terminal.
 
 ## Install
 
@@ -42,7 +41,7 @@ Client-by-client instructions: https://www.npmjs.com/package/@contentasoft/ai-vi
 
 ## What you need
 
-- Windows 10 or 11 with **AI Video Enhancer Studio** installed. It has a free trial: https://www.contenta-software.com/aivideoenhancer/download.php
+- Windows 10 or 11 with **AI Video Enhancer Studio** installed. It has a free trial: https://www.contenta-software.com/aivideoenhancer/download.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
   (if it is not installed yet, the `get_started` tool gives the agent the download link and the steps).
 - Nothing else for the Claude Code plugin: its launcher is a Windows batch file (`server/launch.cmd`) that starts the
   app's own MCP server. Node.js is not required; only the `npx` route for other clients needs it.

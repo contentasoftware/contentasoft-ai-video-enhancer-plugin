@@ -10,16 +10,23 @@
       "name": "contentasoft-ai-video-enhancer",
       "source": "./",
       "description": "AI Video Enhancer Studio on your Windows PC from your AI agent: upscaling, stabilizing, denoising and frame-rate conversion of videos on an NVIDIA RTX GPU. Runs locally on your files.",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "tags": [
-        "windows",
-        "batch",
         "mcp",
-        "upscaling",
-        "stabilizing",
-        "denoising",
-        "frame-rate",
-        "conversion"
+        "mcp-server",
+        "model-context-protocol",
+        "windows",
+        "video-upscaler",
+        "video-enhancer",
+        "rtx",
+        "nvidia",
+        "rife",
+        "frame-interpolation",
+        "60fps",
+        "deinterlace",
+        "denoise",
+        "stabilize",
+        "vhs"
       ]
     }
   ]

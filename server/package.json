@@ -1,6 +1,6 @@
 {
   "name": "@contentasoft/ai-video-enhancer-mcp",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "MCP server for AI Video Enhancer Studio — Upscale, stabilize, denoise and raise the frame rate of videos locally on your NVIDIA GPU",
   "mcpName": "com.contenta-software/ai-video-enhancer",
   "bin": {
@@ -10,7 +10,9 @@
     "index.js",
     "app.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "glama.json",
+    "smithery.yaml"
   ],
   "engines": {
     "node": ">=18"
@@ -28,13 +30,19 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "windows",
-    "upscaling",
-    "stabilizing",
-    "denoising",
-    "frame-rate",
-    "conversion",
-    "videos"
+    "video-upscaler",
+    "video-enhancer",
+    "rtx",
+    "nvidia",
+    "rife",
+    "frame-interpolation",
+    "60fps",
+    "deinterlace",
+    "denoise",
+    "stabilize",
+    "vhs"
   ]
 }
