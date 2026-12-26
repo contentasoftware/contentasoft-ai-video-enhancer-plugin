@@ -1,8 +1,8 @@
 {
   "name": "contentasoft-ai-video-enhancer",
   "displayName": "AI Video Enhancer Studio",
-  "version": "1.0.12",
-  "description": "AI Video Enhancer Studio on your Windows PC from your AI agent: upscaling, stabilizing, denoising and frame-rate conversion of videos on an NVIDIA RTX GPU. Runs locally on your files.",
+  "version": "1.0.13",
+  "description": "AI Video Enhancer Studio on your Windows PC from your AI agent: stabilizing, denoising, old-tape restoration, upscaling and frame-rate conversion of videos on any Windows PC (NVIDIA RTX for AI upscaling). Runs locally on your files.",
   "author": {
     "name": "ContentaSoft AB",
     "url": "https://www.contenta-software.com/"

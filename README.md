@@ -3,7 +3,7 @@
 **Windows 10/11 only.** There is no Mac or Linux version: on a Mac or Linux machine the plugin installs, but its
 server cannot start.
 
-Use **AI Video Enhancer Studio** from your AI agent on your Windows PC: upscaling, stabilizing, denoising and frame-rate conversion of videos on an NVIDIA RTX GPU. You ask in plain words and the
+Use **AI Video Enhancer Studio** from your AI agent on your Windows PC: stabilizing, denoising, old-tape restoration, upscaling and frame-rate conversion of videos on any Windows PC (NVIDIA RTX for AI upscaling). You ask in plain words and the
 agent does the work on files on your computer. It works with any agent that runs local MCP servers: Cursor,
 Claude Code, Codex, VS Code, Windsurf and others.
 
@@ -17,9 +17,15 @@ AI Video Enhancer Studio also works without an agent: open it from the Start men
 
 ## Price and trial
 
-- $129 to buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
+- Buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
 - The free trial has no end date: the first 5 full exports per PC are clean and full resolution, later ones are watermarked and capped at 1280x720; 10-second clips (`--clip`) stay free. `aivideoenhancer status` shows how many full exports are left. Nothing stops working; a licence removes the limits.
 - After buying, the licence key arrives by email. Once the app is installed and connected, your agent can call `register_license` with the purchase email and key in chat; you can also enter them on AI Video Enhancer Studio's Register page or run `aivideoenhancer register <email> <key>` in a terminal.
+
+## Commands
+
+- `/contentasoft-ai-video-enhancer:rescue-old-tape`: Rescue an old tape (free 10-second before/after first).
+- `/contentasoft-ai-video-enhancer:steady-shaky-video`: Steady a shaky video (free 10-second before/after first).
+- `/contentasoft-ai-video-enhancer:whats-in-this-video`: Show me what is in this video.
 
 ## Install
 
@@ -50,9 +56,10 @@ Client-by-client instructions: https://www.npmjs.com/package/@contentasoft/ai-vi
 
 ## What is included
 
-- **MCP server** `ai-video-enhancer` with the tools `enhance_video`, `get_file_info`, `get_status`, `list_presets`, `list_formats`, `get_license_status`, `register_license`. Each tool
+- **MCP server** `ai-video-enhancer` with the tools `enhance_video`, `rescue_old_tape`, `try_video_fix`, `get_file_info`, `get_status`, `list_presets`, `list_formats`, `get_license_status`, `register_license`. Each tool
   says whether it only reads files, writes new files, may overwrite files, or uses the internet.
 - **Skill** `contenta-video-enhancer`: how and when the agent should use those tools and the `aivideoenhancer` command line.
+- **Commands** in `commands/`: `rescue-old-tape.md`, `steady-shaky-video.md`, `whats-in-this-video.md`.
 
 ## For developers
 
@@ -76,7 +83,7 @@ Every `aivideoenhancer` command, option and exit code, the JSON output and every
 
 ## Privacy
 
-- Videos are enhanced on this PC, on its own GPU.
+- Videos are enhanced locally on this PC (stabilize, denoise, deinterlace, tape restoration and standard upscaling run on any Windows PC; AI upscaling uses an NVIDIA RTX GPU).
 - The app sends usage statistics (which tools ran, which MCP client connected, trial state) and crash reports to
   ContentaSoft, tagged with a hashed machine ID. They never contain your files; a crash report can contain a file
   name, but folder paths are removed. To turn them off, open the app and
