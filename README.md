@@ -17,9 +17,16 @@ AI Video Enhancer Studio also works without an agent: open it from the Start men
 
 ## Price and trial
 
-- Buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
+- $129 to buy once, or subscribe. Prices: https://www.contenta-software.com/aivideoenhancer/buy.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
 - The free trial has no end date: the first 5 full exports per PC are clean and full resolution, later ones are watermarked and capped at 1280x720; 10-second clips (`--clip`) stay free. `aivideoenhancer status` shows how many full exports are left. Nothing stops working; a licence removes the limits.
 - After buying, the licence key arrives by email. Once the app is installed and connected, your agent can call `register_license` with the purchase email and key in chat; you can also enter them on AI Video Enhancer Studio's Register page or run `aivideoenhancer register <email> <key>` in a terminal.
+
+**Lines about the price in answers.** The plugin's commands, its skill and the app's own tools can add a line about the price or the licence of AI Video Enhancer Studio to an answer. Where and when:
+
+- Each command listed under Commands ends its answer with one line, once: what is free on this PC and the price of a licence, with a link to the prices page. It says this with or without a licence. `/contentasoft-ai-video-enhancer:whats-in-this-video` adds it only if you then want an enhanced copy. Where it applies, a command also says what the trial does to its result.
+- The skill: on the trial, before a batch or a long job, the agent tells you how many full exports are left and that a licence removes the watermark and the 1280x720 cap, with a link to the buy page.
+- The app: a tool result that came out watermarked or capped carries one trial notice with the buy link (newer app versions also name the price). `get_license_status` returns the trial state and can include the buy link and the price.
+- With a licence, the skill and the app add none of these.
 
 ## Commands
 
