@@ -102,6 +102,19 @@ function withAttribution(url) {
   return url + (url.includes('?') ? '&' : '?') + 'utm_source=mcp&utm_medium=agent&utm_campaign=launcher';
 }
 
+/**
+ * The one line that installs the app from its Microsoft Store listing, or null when app.json has no install entry
+ * or its id holds anything but letters, digits and dots. The launcher never runs it: get_started shows it, and the
+ * user runs it or approves it. Claude's plugin directory refuses a plugin that installs software itself.
+ */
+function installCommand() {
+  const w = app.install && app.install.winget;
+  if (!w || typeof w.id !== 'string' || !/^[A-Za-z0-9.]+$/.test(w.id) || w.source !== 'msstore') return null;
+  return `winget install --id ${w.id} --exact --source msstore --accept-package-agreements --accept-source-agreements`;
+}
+
+const installedAdvice = 'The app is installed. If its tools do not appear, start a new session; in Cowork always start a new session.';
+
 /** `state` is { exe, error } when the app was found but could not be started. */
 function getStartedText(platform, state, newlyInstalledExe, handedOver) {
   if (platform !== 'win32') {
@@ -115,18 +128,16 @@ function getStartedText(platform, state, newlyInstalledExe, handedOver) {
       'What to try:',
       `1. Run "${state.exe}" serve in a terminal to see the error.`,
       '2. If it is blocked by antivirus or a missing file, reinstall the app: ' + withAttribution(app.downloadUrl),
-      '3. Restart the AI client or reconnect this MCP server.',
+      '3. ' + installedAdvice,
     ].join('\n');
   }
-  const licence = `After buying, the licence key arrives by email. Once the app is installed and this server has reconnected, you can call register_license with the purchase email and key in this chat. The user can also enter them on the app's Register page or run ${app.exe.replace('.exe', '')} register <email> <key> in a terminal.`;
-  if (newlyInstalledExe && handedOver) {
-    return `${app.product} is now installed (${newlyInstalledExe}) and its tools (${app.tools.join(', ')}) are available in this chat now. ` +
-      `No need to download it again. If the tools do not appear, reconnect this MCP server or restart the AI client.\n\n${licence}`;
-  }
+  const licence = `After buying, the licence key arrives by email. If register_license is listed, you can call register_license with the purchase email and key in this chat. The user can also enter them on the app's Register page or run ${app.exe.replace('.exe', '')} register <email> <key> in a terminal.`;
   if (newlyInstalledExe) {
-    return `${app.product} is now installed (${newlyInstalledExe}). Reconnect this MCP server or restart the AI client; ` +
-      `its tools (${app.tools.join(', ')}) then become available. No need to download it again.\n\n${licence}`;
+    const status = handedOver ? '' : "The launcher has not connected to the app's MCP server.\n";
+    return `${installedAdvice}\n${status}${app.product} (${newlyInstalledExe})\nTools: ${app.tools.join(', ')}\n\n${licence}`;
   }
+  // scripts/launchers.mjs (stubPs1) builds the same text for stub.ps1; test/one-step-install.test.mjs keeps them equal.
+  const line = installCommand();
   return [
     `${app.product} is not installed on this computer. It is a Windows desktop app for ${app.summary}; ` +
       `its MCP tools (${app.tools.join(', ')}) run on this PC, on local files.`,
@@ -137,10 +148,22 @@ function getStartedText(platform, state, newlyInstalledExe, handedOver) {
       '',
     ] : []),
     'To set it up:',
+    ...(line ? [
+      '',
+      `  ${line}`,
+      '',
+      'Windows may ask you to accept the Store terms, and may ask for a Microsoft account. If it does and you prefer not to, use the download page instead.',
+      `This is one command for you to approve: winget asks the Microsoft Store to install ${app.appName || app.product}. ` +
+        'The command includes options to accept the Store and app terms. Nothing is installed until you run it.',
+      'In Cowork, paste the line into the Run box (Windows key + R) yourself: commands I run there do not reach your PC.',
+      '',
+      'Or by hand:',
+    ] : []),
     `1. Download the free trial: ${withAttribution(app.downloadUrl)}`,
     '2. Run the installer. It installs for the current user and needs no administrator rights. The setup file is small and downloads the app itself (up to about 250 MB); ' +
       'if SmartScreen or an antivirus blocks it, or the download stalls, the same page has an offline installer.',
-    '3. Restart the AI client or reconnect this MCP server. This server then starts the app\'s own MCP server with the tools above.',
+    '',
+    'Then call get_started again when it is installed.',
     '',
     licence,
   ].join('\n');
@@ -309,7 +332,7 @@ function startApp(exe) {
  * answered, the client gets the line's answer (one reply, or the whole array of a batch) and
  * notifications/tools/list_changed; from then on lines pass through both ways. Client lines that arrive
  * meanwhile wait in session.queue. If no candidate starts and answers, the stub stays and get_started
- * answers with the reconnect text.
+ * reports the missing connection and gives the new-session advice.
  */
 function handOver(session, request, index = 0) {
   session.pending = true;
@@ -490,5 +513,5 @@ if (require.main === module) main();
 
 module.exports = {
   candidatePaths, findCli, findAll, splitWindowsPath, expandVars, handleLine, receiveLine, newSession,
-  getStartedText, withAttribution, exitCodeFor,
+  getStartedText, withAttribution, exitCodeFor, installCommand,
 };
