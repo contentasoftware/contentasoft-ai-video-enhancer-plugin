@@ -147,7 +147,7 @@ while ($null -ne ($line = $in.ReadLine())) {
         protocolVersion = $v
         # The list changes when get_started hands the connection over to an app installed meanwhile.
         capabilities = [ordered]@{ tools = [ordered]@{ listChanged = $true } }
-        serverInfo = [ordered]@{ name = 'ai-video-enhancer'; version = '1.0.14' }
+        serverInfo = [ordered]@{ name = 'ai-video-enhancer'; version = '1.0.15' }
         instructions = 'AI Video Enhancer Studio is not installed on this computer. Call get_started for what to do.'
       })
     }

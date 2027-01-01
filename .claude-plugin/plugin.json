@@ -1,7 +1,7 @@
 {
   "name": "contentasoft-ai-video-enhancer",
   "displayName": "AI Video Enhancer Studio",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "Restore tapes, stabilize, denoise and upscale video on any Windows PC (NVIDIA RTX for AI upscaling). Runs on your own PC.",
   "author": {
     "name": "ContentaSoft AB",
